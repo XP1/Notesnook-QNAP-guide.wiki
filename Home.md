@@ -18,7 +18,7 @@ wget https://raw.githubusercontent.com/streetwriters/notesnook-sync-server/maste
 
 ### Notesnook config
 
-#### `.env`
+#### [`.env`](https://github.com/XP1/Notesnook-QNAP-guide/blob/main/src/Docker/Notesnook/.env)
 
 Configure the Notesnook `.env` file.
 
@@ -46,7 +46,7 @@ MINIO_ROOT_USER=
 MINIO_ROOT_PASSWORD=
 ```
 
-#### `docker-compose.yml`
+#### [`docker-compose.yml`](https://github.com/XP1/Notesnook-QNAP-guide/blob/main/src/Docker/Notesnook/docker-compose.yml)
 
 Configure the Notesnook `docker-compose.yml` file. Because QNAP Container Station does not support ENV files directly, the environment variables must be replaced with the values manually.
 
@@ -78,15 +78,11 @@ PUBLIC_URL: https://monograph.notesnook.local.network:5265
 
 If you set a custom `MINIO_ROOT_USER` and `MINIO_ROOT_PASSWORD`, then replace `${MINIO_ROOT_USER:-minioadmin}` and `${MINIO_ROOT_PASSWORD:-minioadmin}` as well.
 
-##### Example
-
-See the example file.
-
 ### Nginx config
 
 An HTTPS server is required. Nginx will serve HTTPS and act as a reverse proxy for the Notesnook HTTP servers on the host.
 
-#### `SSL.sh`
+#### [`SSL.sh`](https://github.com/XP1/Notesnook-QNAP-guide/blob/main/src/Docker/Nginx/SSL.sh)
 
 This script will create a self-signed certificate for the server. If you are using an SSL service, you can skip this step.
 
@@ -111,7 +107,7 @@ Add the following with your private NAS IP and domain info to the bottom:
 10.0.1.1 notesnook.local.network sync.notesnook.local.network auth.notesnook.local.network events.notesnook.local.network monograph.notesnook.local.network s3.notesnook.local.network
 ```
 
-#### `nginx.conf`
+#### [`nginx.conf`](https://github.com/XP1/Notesnook-QNAP-guide/blob/main/src/Docker/Nginx/nginx.conf)
 
 Replace the `ssl_certificate` and `server_name` entries with your domain info.
 
@@ -129,7 +125,7 @@ server {
 }
 ```
 
-#### `docker-compose.yaml`
+#### [`docker-compose.yaml`](https://github.com/XP1/Notesnook-QNAP-guide/blob/main/src/Docker/Nginx/docker-compose.yaml)
 
 Replace the certificate with your domain info.
 
@@ -146,12 +142,12 @@ Install Notesnook.
 
 Container Station > Applications > Create > Upload > Local QNAP Device > Select YML file > Apply.
 
-![QNAP Container Station - Upload from local QNAP device.png](images%2FQNAP%20Container%20Station%20-%20Upload%20from%20local%20QNAP%20device.png)
+![QNAP Container Station - Upload from local QNAP device.png](https://github.com/XP1/Notesnook-QNAP-guide/blob/main/images/QNAP%20Container%20Station%20-%20Upload%20from%20local%20QNAP%20device.png?raw=true)
 
 * Application name: notesnook
 * Create.
 
-![QNAP Container Station - Create application.png](images%2FQNAP%20Container%20Station%20-%20Create%20application.png)
+![QNAP Container Station - Create application.png](https://github.com/XP1/Notesnook-QNAP-guide/blob/main/images/QNAP%20Container%20Station%20-%20Create%20application.png?raw=true)
 
 Repeat for Nginx.
 
@@ -168,7 +164,7 @@ Select the "notesnook" application, and check if the 3 containers have exited 0 
 
 "initiate-rs0" may suffer from a race condition and exit 1. Just start the container manually and look at the "Logs" tab.
 
-![QNAP Container Station - initiate-rs0 exit fail.png](images%2FQNAP%20Container%20Station%20-%20initiate-rs0%20exit%20fail.png)
+![QNAP Container Station - initiate-rs0 exit fail.png](https://github.com/XP1/Notesnook-QNAP-guide/blob/main/images/QNAP%20Container%20Station%20-%20initiate-rs0%20exit%20fail.png?raw=true)
 
 After that, check "notesnook-db" "Logs" tab to confirm that the database has initialized correctly.
 
@@ -210,7 +206,7 @@ curl https://s3.notesnook.local.network:5265
 ## Client config
 
 * Web app: https://app.notesnook.com/login
-* Click "Configure" on the bottom of the web app or Settings > Servers in the desktop app.
+* Click "Configure" at the bottom of the web app or Settings > Servers in the desktop app.
 * Enter the servers:
 
 ```
@@ -223,7 +219,7 @@ All servers must be HTTPS.
 
 * Test connection > Save.
 
-![Notesnook - Servers.png](/images%2FNotesnook%20-%20Servers.png)
+![Notesnook - Servers.png](https://github.com/XP1/Notesnook-QNAP-guide/blob/main/images/Notesnook%20-%20Servers.png?raw=true)
 
 ## Create account
 
