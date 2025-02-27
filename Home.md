@@ -14,6 +14,8 @@ wget https://raw.githubusercontent.com/streetwriters/notesnook-sync-server/maste
 wget https://raw.githubusercontent.com/streetwriters/notesnook-sync-server/master/.env
 ```
 
+Also, download the [src/Docker](https://github.com/XP1/Notesnook-QNAP-guide) files.
+
 ## Configuration
 
 ### Notesnook config
