@@ -4,9 +4,9 @@ Guide for self-hosting Notesnook on QNAP Container Station.
 
 ## Getting started
 
-There should be a "Container" shared folder on the NAS. If not, create it. Copy and paste the Docker files into it.
+QNAP Container Station does not support ENV files directly, so we must make the necessary changes.
 
-Should start with the latest Docker files. QNAP Container Station does not support ENV files directly, so we must make the necessary changes.
+First, start with a clean working directory, where you will download the latest Docker files and also the [src/Docker](https://github.com/XP1/Notesnook-QNAP-guide) files.
 
 ```shell
 # Download the latest Docker files.
@@ -14,7 +14,7 @@ wget https://raw.githubusercontent.com/streetwriters/notesnook-sync-server/maste
 wget https://raw.githubusercontent.com/streetwriters/notesnook-sync-server/master/.env
 ```
 
-Also, download the [src/Docker](https://github.com/XP1/Notesnook-QNAP-guide) files.
+There should be a "Container" shared folder on the NAS. If not, create it. After making the config file changes locally, copy and paste the "Docker" folder into the "Container" shared folder.
 
 ## Configuration
 
